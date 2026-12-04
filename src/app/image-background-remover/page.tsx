@@ -6,7 +6,7 @@ import {Label} from '~/components/ui/label';
 import {handleImagePaste, handleFileUpload, downloadFileOnClick, cn} from '~/lib/utils';
 import {Button} from '~/components/ui/button';
 import Link from 'next/link';
-import {ChevronLeft, Download, Loader2, ScanFace, TriangleAlert} from 'lucide-react';
+import {ArrowRight, ChevronLeft, Download, Loader2, ScanFace, TriangleAlert} from 'lucide-react';
 import {WebGPUSupportInfo} from '~/components/WebGPUSupportInfo';
 import {OtherToolsListFooter} from '~/components/OtherToolsFooter';
 
@@ -102,11 +102,20 @@ export default function ImageBackgroundRemoverPage() {
     <>
       <main className='min-h-screen flex flex-col py-8 px-6 md:px-12 items-center justify-center gap-8 antialiased transition-all duration-300'>
         <div className={cn('flex flex-col justify-center', isHeaderExpanded ? 'flex-grow' : 'flex-grow-0')}>
-          <div className='bg-accent text-accent-foreground px-6 md:px-3 py-2.5 w-full md:max-w-5xl rounded-md'>
-            <Link href='/' className='flex text-sm flex-row items-center gap-1 hover:text-neutral-100 duration-200 group w-fit font-bold text-center mx-auto'>
-              <ChevronLeft size={16} strokeWidth={3} className='inline-block group-hover:animate-wiggle duration-200' />
-              <span>Back to Profile Pic Editor</span>
+          <nav aria-label='Tool navigation' className='mb-2 flex flex-wrap items-center justify-between gap-x-4 text-xs font-semibold sm:text-sm'>
+            <Link href='/' className='flex items-center gap-1 py-2 underline-offset-4 hover:underline'>
+              <ChevronLeft size={16} aria-hidden='true' />
+              <span>Profile Pic Editor</span>
             </Link>
+            <a
+              href='https://giga.tools/image-tools?utm_source=magicpfp&utm_medium=referral&utm_campaign=background_remover&utm_content=header'
+              className='flex items-center gap-1 py-2 underline underline-offset-4'
+            >
+              <span>More image tools on giga.tools</span>
+              <ArrowRight size={14} className='shrink-0' aria-hidden='true' />
+            </a>
+          </nav>
+          <div className='bg-accent text-accent-foreground px-6 md:px-3 py-2.5 w-full md:max-w-5xl rounded-md'>
             <Link href='#'><p className='font-bold text-3xl text-center mt-2'><ScanFace className='inline' size={34} strokeWidth={3} /> magicpfp.giga.tools</p></Link>
             <p className='text-center text-lg font-bold mb-2'>photo background remover</p>
             <div className='flex flex-row flex-wrap justify-center gap-5 mt-4'>
@@ -145,11 +154,18 @@ export default function ImageBackgroundRemoverPage() {
           ) : processedSubjectImageDataUrl ? (
             <div>
               <img className='w-auto h-full max-h-[28rem]' src={processedSubjectImageDataUrl} alt='Processed image with background removed' />
-              <div className='flex flex-row justify-center gap-1.5 mt-6'>
+              <div className='mt-6 flex flex-col items-center gap-2'>
                 <Button size='default' onClick={downloadFileOnClick(processedSubjectImageDataUrl)}>
-                  <Download size={20} />
-                  <span className='font-bold ml-2'>Download</span>
+                  <Download size={20} aria-hidden='true' />
+                  <span className='font-bold ml-2'>Download PNG</span>
                 </Button>
+                <a
+                  href='https://giga.tools/image-tools/image-compressor?utm_source=magicpfp&utm_medium=referral&utm_campaign=background_remover&utm_content=result'
+                  className='flex items-center gap-1 py-1.5 text-center text-sm font-semibold underline underline-offset-4'
+                >
+                  <span>Make this PNG smaller on giga.tools</span>
+                  <ArrowRight size={14} className='shrink-0' aria-hidden='true' />
+                </a>
               </div>
             </div>
           ) : null}
