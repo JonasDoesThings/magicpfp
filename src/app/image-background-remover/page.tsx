@@ -111,7 +111,9 @@ export default function ImageBackgroundRemoverPage() {
               href='https://giga.tools/image-tools?utm_source=magicpfp&utm_medium=referral&utm_campaign=background_remover&utm_content=header'
               className='flex items-center gap-1 py-2 underline underline-offset-4'
             >
-              <span>More image tools on giga.tools</span>
+              <span>
+                More image tools on <span className='text-blue-500'>giga.tools</span>
+              </span>
               <ArrowRight size={14} className='shrink-0' aria-hidden='true' />
             </a>
           </nav>
